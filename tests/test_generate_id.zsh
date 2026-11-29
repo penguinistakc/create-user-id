@@ -20,6 +20,8 @@ check "prefix is trimmed"      "^cust--${id_re}\$"   "$(arg_for ' cust ')"
 check "quotes and backslashes" "^a\"b\\\\c--${id_re}\$" "$(arg_for 'a"b\c')"
 check "control chars dropped"  "^ab--${id_re}\$"     "$(arg_for $'a\tb')"
 check "unicode prefix"         "^café--${id_re}\$"   "$(arg_for 'café')"
+check "underscores become dashes" "^my-app-x--${id_re}\$"  "$(arg_for 'my_app_x')"
+check "underscore-only prefix"  "^---${id_re}\$"        "$(arg_for '_')"
 
 a=$(arg_for) b=$(arg_for)
 [[ $a != $b ]] && { (( pass++ )); print "ok   ids differ"; } || { (( fail++ )); print "FAIL ids differ"; }
