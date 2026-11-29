@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.mattcopple.create-user-id</string>
+	<key>name</key>
+	<string>Create User ID</string>
+	<key>description</key>
+	<string>Generate a random 12-character ID, optionally prefixed</string>
+	<key>createdby</key>
+	<string>Matthew Copple</string>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>readme</key>
+	<string>Type "uid" for a bare ID, or "uid &lt;prefix&gt;" for &lt;prefix&gt;--&lt;id&gt;. Press Enter to copy.</string>
+	<key>connections</key>
+	<dict>
+		<key>A1B2C3D4-0001-4000-8000-000000000001</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1B2C3D4-0002-4000-8000-000000000002</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A1B2C3D4-0001-4000-8000-000000000001</string>
+			<key>version</key>
+			<integer>3</integer>
+			<key>config</key>
+			<dict>
+				<key>keyword</key>
+				<string>uid</string>
+				<key>title</key>
+				<string>Create User ID</string>
+				<key>subtext</key>
+				<string>Optional prefix, e.g. "uid cust"</string>
+				<key>runningsubtext</key>
+				<string>Generating…</string>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>5</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>/bin/zsh ./generate_id.zsh "$1"</string>
+				<key>scriptfile</key>
+				<string></string>
+			</dict>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>A1B2C3D4-0002-4000-8000-000000000002</string>
+			<key>version</key>
+			<integer>3</integer>
+			<key>config</key>
+			<dict>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>autopaste</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+			</dict>
+		</dict>
+	</array>
+	<key>uidata</key>
+	<dict>
+		<key>A1B2C3D4-0001-4000-8000-000000000001</key>
+		<dict><key>xpos</key><real>40</real><key>ypos</key><real>40</real></dict>
+		<key>A1B2C3D4-0002-4000-8000-000000000002</key>
+		<dict><key>xpos</key><real>260</real><key>ypos</key><real>40</real></dict>
+	</dict>
+</dict>
+</plist>
