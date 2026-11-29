@@ -21,7 +21,10 @@ check "quotes and backslashes" "^a\"b\\\\c--${id_re}\$" "$(arg_for 'a"b\c')"
 check "control chars dropped"  "^ab--${id_re}\$"     "$(arg_for $'a\tb')"
 check "unicode prefix"         "^café--${id_re}\$"   "$(arg_for 'café')"
 check "underscores become dashes" "^my-app-x--${id_re}\$"  "$(arg_for 'my_app_x')"
-check "underscore-only prefix"  "^---${id_re}\$"        "$(arg_for '_')"
+check "underscore-only prefix"  "^${id_re}\$"           "$(arg_for '_')"
+check "trailing underscore"     "^my--${id_re}\$"       "$(arg_for 'my_')"
+check "trailing dashes"         "^my--${id_re}\$"       "$(arg_for 'my--')"
+check "inner dashes kept"       "^a--b--${id_re}\$"     "$(arg_for 'a--b-')"
 
 a=$(arg_for) b=$(arg_for)
 [[ $a != $b ]] && { (( pass++ )); print "ok   ids differ"; } || { (( fail++ )); print "FAIL ids differ"; }

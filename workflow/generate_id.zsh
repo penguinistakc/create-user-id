@@ -15,13 +15,14 @@ separator='--'
 # so every character is equally likely.
 rid=$(LC_ALL=C tr -dc "$alphabet" </dev/urandom | head -c $length)
 
-# Trim surrounding whitespace, drop control characters, and turn underscores
-# into dashes in the prefix.
+# Trim surrounding whitespace, drop control characters, turn underscores into
+# dashes, and strip trailing dashes (so "my_" gives "my--<id>", not "my---<id>").
 prefix=${1-}
 prefix=${prefix##[[:space:]]#}
 prefix=${prefix%%[[:space:]]#}
 prefix=${prefix//[[:cntrl:]]/}
 prefix=${prefix//_/-}
+prefix=${prefix%%-#}
 
 if [[ -n $prefix ]]; then
   value="${prefix}${separator}${rid}"

@@ -9,7 +9,8 @@ uid cust       ->  cust--k3j9x0m2qp7w
 uid my_app     ->  my-app--k3j9x0m2qp7w
 ```
 
-Press **Enter** to copy the ID to the clipboard. **⌘L** shows it in Large Type.
+Press **Enter** to copy the ID to the clipboard and paste it into the app you
+were using. **⌘L** shows it in Large Type.
 
 ## Install
 
@@ -27,6 +28,10 @@ macOS.
 
 2. Double-click `Create-User-ID.alfredworkflow` and click **Import** in Alfred.
 
+3. The first time you press Enter, macOS asks you to give Alfred Accessibility
+   access (System Settings → Privacy & Security → Accessibility). Alfred needs it
+   to paste into other apps. Without it, the ID is still copied to the clipboard.
+
 To update, pull the latest changes, run `./build.sh` again and double-click the
 new file. Alfred replaces the installed version.
 
@@ -41,8 +46,9 @@ Create User ID and double-click the Script Filter.
   `/dev/urandom`, the kernel's cryptographically secure random source, and every
   character is equally likely.
 - If you type a string, it becomes the prefix, joined to the random part with
-  `--`. Surrounding whitespace is trimmed, control characters are dropped and
-  underscores become dashes.
+  `--`. Surrounding whitespace is trimmed, control characters are dropped,
+  underscores become dashes and trailing dashes are removed, so `uid my_`
+  gives `my--k3j9x0m2qp7w`.
 - With no string, you get the bare random part.
 
 ## Development
